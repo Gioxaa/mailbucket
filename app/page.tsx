@@ -482,9 +482,11 @@ export default function Home() {
                       {/* Email Body */}
                       <div className="border-t pt-3 sm:pt-4">
                         {viewMode === "html" && selectedEmail.body_html ? (
-                          <div
-                            className="prose dark:prose-invert max-w-none prose-sm sm:prose-base"
-                            dangerouslySetInnerHTML={{ __html: selectedEmail.body_html }}
+                          <iframe
+                            srcDoc={selectedEmail.body_html}
+                            className="w-full min-h-[400px] border-0 bg-white dark:bg-gray-900"
+                            sandbox="allow-same-origin"
+                            title="Email content"
                           />
                         ) : selectedEmail.body_plain ? (
                           <pre className="whitespace-pre-wrap text-xs sm:text-sm font-mono bg-muted p-3 sm:p-4 rounded-md overflow-x-auto">
